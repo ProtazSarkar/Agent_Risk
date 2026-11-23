@@ -1,0 +1,51 @@
+{
+  "global_metrics": {
+    "subtask_2a_domain_mean_jaccard": 0.8653,
+    "subtask_2b_driver_mean_jaccard": 0.6687,
+    "subtask_1_severity_mae": 0.4137,
+    "subtask_1_severity_exact_acc": 0.6725,
+    "subtask_1_severity_within1_acc": 0.9278
+  },
+  "fold_metrics": [
+    {
+      "fold": 1,
+      "domain_jaccard": 0.8260233918128654,
+      "driver_jaccard": 0.5833333333333334,
+      "severity_mae": 0.5701754385964912,
+      "severity_exact_acc": 0.5877192982456141,
+      "severity_within1_acc": 0.868421052631579
+    },
+    {
+      "fold": 2,
+      "domain_jaccard": 0.8859649122807017,
+      "driver_jaccard": 0.6973684210526315,
+      "severity_mae": 0.37719298245614036,
+      "severity_exact_acc": 0.6842105263157895,
+      "severity_within1_acc": 0.9473684210526315
+    },
+    {
+      "fold": 3,
+      "domain_jaccard": 0.8596491228070176,
+      "driver_jaccard": 0.6622807017543859,
+      "severity_mae": 0.3684210526315789,
+      "severity_exact_acc": 0.6929824561403509,
+      "severity_within1_acc": 0.9473684210526315
+    },
+    {
+      "fold": 4,
+      "domain_jaccard": 0.8805309734513275,
+      "driver_jaccard": 0.7020648967551624,
+      "severity_mae": 0.415929203539823,
+      "severity_exact_acc": 0.6371681415929203,
+      "severity_within1_acc": 0.9469026548672567
+    },
+    {
+      "fold": 5,
+      "domain_jaccard": 0.8746312684365782,
+      "driver_jaccard": 0.6991150442477876,
+      "severity_mae": 0.336283185840708,
+      "severity_exact_acc": 0.7610619469026548,
+      "severity_within1_acc": 0.9292035398230089
+    }
+  ]
+}
