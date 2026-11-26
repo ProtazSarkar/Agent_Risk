@@ -90,6 +90,7 @@ models/lora_adapters/*
 *.onnx
 *.safetensors
 *.joblib
+*.npz
 
 # Project specific: Datasets - Completely ignore all data contents and downloaded benchmarks
 data/*

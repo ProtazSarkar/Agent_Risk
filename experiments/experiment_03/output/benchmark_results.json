@@ -1,0 +1,36 @@
+{
+  "mode": "full",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "vram_gb": 6.0,
+    "bf16": true
+  },
+  "config": {
+    "backbone": "answerdotai/ModernBERT-base",
+    "max_length": 1536,
+    "epochs": 6,
+    "folds": 5
+  },
+  "blend_weights": {
+    "domain": 0.4,
+    "driver": 0.55,
+    "severity": 0.25
+  },
+  "oof_metrics": {
+    "task1_mae": 0.3451,
+    "task1_exact_acc": 0.6937,
+    "task1_within1_acc": 0.9648,
+    "task1_qwk": 0.8699,
+    "task2a_jaccard": 0.806,
+    "task2b_jaccard": 0.7368
+  },
+  "dev_metrics": {
+    "task1_mae": 0.3497,
+    "task1_exact_acc": 0.6783,
+    "task1_within1_acc": 0.972,
+    "task1_qwk": 0.8793,
+    "task2a_jaccard": 0.7914,
+    "task2b_jaccard": 0.7378
+  }
+}
