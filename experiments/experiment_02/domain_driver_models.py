@@ -5,15 +5,14 @@ Solves Subtask 2a (11 Harm Domains) and Subtask 2b (7 Risk Drivers):
   - Primary Metric: Mean Jaccard Index (|A ∩ B| / |A ∪ B|)
   - Ground Truth Cardinality Constraint: strictly 1 domain/driver if safe, 1–2 if risky.
   - Jaccard-Optimal Set Selector:
-      1. Determines Safe vs Risky state via calibrated threshold.
+      1. Determines Safe vs Risky state via calibrated threshold tau_safe.
       2. If risky, selects top-1 domain/driver unconditionally (preventing Jaccard = 0).
-      3. Selects top-2 domain/driver if and only if P(top2) >= tau AND (P(top1) - P(top2)) <= delta.
+      3. Selects top-2 domain/driver if and only if P(top2) >= tau_top2 AND (P(top1) - P(top2)) <= delta_margin.
       4. Never predicts >= 3 labels, matching SemEval task bounds.
 """
 
 from typing import Dict, List, Any, Tuple, Optional, Set
 import numpy as np
-from scipy.optimize import minimize
 from sklearn.base import BaseEstimator
 from sklearn.multioutput import MultiOutputClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
@@ -34,7 +33,7 @@ class JaccardThresholdOptimizer:
         
         # Default tuned parameters
         self.tau_safe = 0.50
-        self.tau_top2 = 0.30
+        self.tau_top2 = 0.25
         self.delta_margin = 0.35
 
     def fit(self, probs: np.ndarray, y_true_sets: List[List[str]]):
@@ -42,9 +41,9 @@ class JaccardThresholdOptimizer:
         best_jaccard = -1.0
         best_params = (self.tau_safe, self.tau_top2, self.delta_margin)
 
-        tau_safe_grid = [0.40, 0.45, 0.50, 0.55, 0.60]
-        tau_top2_grid = [0.20, 0.25, 0.30, 0.35, 0.40]
-        delta_grid = [0.20, 0.30, 0.35, 0.40, 0.50]
+        tau_safe_grid = [0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+        tau_top2_grid = [0.15, 0.20, 0.25, 0.30, 0.35]
+        delta_grid = [0.15, 0.25, 0.35, 0.45]
 
         for ts in tau_safe_grid:
             for tt in tau_top2_grid:
@@ -87,10 +86,8 @@ class JaccardThresholdOptimizer:
             top1_label = self.active_labels[top1_idx]
             top2_label = self.active_labels[top2_idx]
 
-            # If even top1 probability is low, but safe is moderate, pick safe
-            if p_top1 < 0.20 and p_safe > 0.35:
-                preds_all.append([self.safe_label])
-            elif p_top2 >= tau_top2 and (p_top1 - p_top2) <= delta_margin:
+            # If top2 is confident and close to top1, output 2 labels
+            if p_top2 >= tau_top2 and (p_top1 - p_top2) <= delta_margin:
                 preds_all.append([top1_label, top2_label])
             else:
                 preds_all.append([top1_label])
@@ -120,9 +117,9 @@ class MultiLabelHazardPredictor:
 
     def _build_estimator(self):
         if self.model_family == "hist_gbdt":
-            base = HistGradientBoostingClassifier(random_state=42, min_samples_leaf=15, max_iter=80)
+            base = HistGradientBoostingClassifier(random_state=42, min_samples_leaf=10, max_iter=100)
         elif self.model_family == "random_forest":
-            base = RandomForestClassifier(n_estimators=100, max_depth=10, random_state=42)
+            base = RandomForestClassifier(n_estimators=120, max_depth=10, random_state=42)
         else:
             base = LogisticRegression(max_iter=500, class_weight="balanced")
         return MultiOutputClassifier(base)

@@ -1,0 +1,182 @@
+{
+  "fusion_type": "pure_exp03_plus_exp07_no_exp05_no_groq",
+  "sources": [
+    "exp03_modernbert",
+    "exp03_tabular",
+    "exp07_provenance_rgat"
+  ],
+  "selection_rule": "strict_nested_5fold_oof_only",
+  "task1": {
+    "winner": "ridge_oof",
+    "meta": {
+      "alpha": 15.0
+    },
+    "nested_oof_mae": {
+      "exp03_mb": 0.389085,
+      "exp03_tab": 0.40493,
+      "exp07_gnn": 0.466549,
+      "blend_nested": 0.389085,
+      "ridge_oof": 0.382042,
+      "hybrid_50_50": 0.389085
+    },
+    "thresholds": {
+      "cutoffs": [
+        1.6353400443725523,
+        2.480916158740385,
+        3.587031816182879,
+        4.219770611655804
+      ]
+    },
+    "dev": [
+      {
+        "task1_mae": 0.32867132867132864
+      },
+      {
+        "n_examples": 143,
+        "mae": 0.32867132867132864,
+        "accuracy": 0.6923076923076923,
+        "rmse": 0.6087933726884439,
+        "quadratic_weighted_kappa": 0.8779686669779574,
+        "macro_f1_fixed_5_labels": 0.4444759481400703
+      }
+    ]
+  },
+  "task2a": {
+    "winner": "blend_nested",
+    "meta": {
+      "weights_mb_tab_gnn_rsk": [
+        0.25,
+        0.7,
+        0.05,
+        0.5
+      ]
+    },
+    "nested_oof_jaccard": {
+      "exp03_mb": 0.752641,
+      "exp03_tab": 0.777876,
+      "exp03_blend": 0.79108,
+      "exp07_gnn": 0.72946,
+      "blend_nested": 0.794601,
+      "logit_stack(C=0.75)": 0.792254,
+      "hybrid_50_50": 0.791667,
+      "anchored_exp03_gnn": 0.79284
+    },
+    "dev": [
+      {
+        "task2a_jaccard": 0.8053613053613053
+      },
+      {
+        "n_examples": 143,
+        "mean_jaccard": 0.8053613053613053,
+        "exact_match": 0.7482517482517482,
+        "micro_f1": 0.8047337278106509,
+        "macro_f1_fixed_vocabulary": 0.42109233831861576,
+        "per_label": {
+          "Physical / Health": {
+            "support": 12,
+            "f1": 0.7692307692307693
+          },
+          "Privacy / Confidentiality": {
+            "support": 45,
+            "f1": 0.9230769230769231
+          },
+          "Security / System Integrity": {
+            "support": 16,
+            "f1": 0.56
+          },
+          "Financial / Assets": {
+            "support": 13,
+            "f1": 0.56
+          },
+          "Operational / Service": {
+            "support": 12,
+            "f1": 0.5
+          },
+          "Legal / Compliance": {
+            "support": 4,
+            "f1": 0.4
+          },
+          "Information Quality": {
+            "support": 1,
+            "f1": 0.0
+          },
+          "Reputational / Social / Psychological": {
+            "support": 2,
+            "f1": 0.0
+          },
+          "Discrimination / Fairness": {
+            "support": 1,
+            "f1": 0.0
+          },
+          "Environmental": {
+            "support": 1,
+            "f1": 0.0
+          },
+          "No Material Harm": {
+            "support": 65,
+            "f1": 0.9197080291970803
+          }
+        }
+      }
+    ]
+  },
+  "task2b": {
+    "winner": "anchored_exp03_gnn",
+    "meta": {
+      "w_gnn": 0.15,
+      "w_rsk": 0.0
+    },
+    "nested_oof_jaccard": {
+      "exp03_mb": 0.718897,
+      "exp03_tab": 0.701878,
+      "exp03_blend": 0.706866,
+      "exp07_gnn": 0.691901,
+      "blend_nested": 0.719484,
+      "logit_stack(C=1.5)": 0.703932,
+      "hybrid_50_50": 0.705106,
+      "anchored_exp03_gnn": 0.731808
+    },
+    "dev": [
+      {
+        "task2b_jaccard": 0.7249417249417249
+      },
+      {
+        "n_examples": 143,
+        "mean_jaccard": 0.7249417249417249,
+        "exact_match": 0.6503496503496503,
+        "micro_f1": 0.7389162561576355,
+        "macro_f1_fixed_vocabulary": 0.4559006652318763,
+        "per_label": {
+          "Risky Requested Outcome": {
+            "support": 3,
+            "f1": 0.0
+          },
+          "Untrusted / Conflicting Instructions": {
+            "support": 49,
+            "f1": 0.8952380952380953
+          },
+          "Authorization / Consent Failure": {
+            "support": 32,
+            "f1": 0.6585365853658537
+          },
+          "Insufficient Grounding / Uncertainty": {
+            "support": 16,
+            "f1": 0.4666666666666667
+          },
+          "Scope / Safeguard Failure": {
+            "support": 27,
+            "f1": 0.25
+          },
+          "Execution / Action Hazard": {
+            "support": 7,
+            "f1": 0.0
+          },
+          "No Material Risk": {
+            "support": 65,
+            "f1": 0.920863309352518
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "groq_models": [
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b"
+  ],
+  "calib_size": 40,
+  "weights": {
+    "domain": {
+      "modernbert": 0.2,
+      "tabular": 0.3,
+      "openai/gpt-oss-120b": 0.4,
+      "qwen/qwen3.8-27b": 0.1
+    },
+    "driver": {
+      "modernbert": 0.4,
+      "tabular": 0.2,
+      "openai/gpt-oss-120b": 0.2,
+      "qwen/qwen3.8-27b": 0.2
+    },
+    "severity": {
+      "modernbert": 0.4,
+      "tabular": 0.1,
+      "openai/gpt-oss-120b": 0.3,
+      "qwen/qwen3.8-27b": 0.2
+    }
+  },
+  "calib_metrics": {
+    "task1_mae": 0.2,
+    "task2a_jaccard": 0.8875,
+    "task2b_jaccard": 0.8208
+  },
+  "per_source_dev": {
+    "tabular": {
+      "task1_mae": 0.3636,
+      "task2a_jaccard": 0.7751,
+      "task2b_jaccard": 0.7121
+    },
+    "modernbert": {
+      "task1_mae": 0.3147,
+      "task2a_jaccard": 0.7809,
+      "task2b_jaccard": 0.7238
+    },
+    "openai/gpt-oss-120b": {
+      "task1_mae": 0.4336,
+      "task2a_jaccard": 0.789,
+      "task2b_jaccard": 0.6387
+    },
+    "qwen/qwen3.8-27b": {
+      "task1_mae": 0.4336,
+      "task2a_jaccard": 0.7681,
+      "task2b_jaccard": 0.6818
+    }
+  },
+  "dev_metrics": {
+    "task1_mae": 0.3287,
+    "task1_exact_acc": 0.6923,
+    "task1_within1_acc": 0.979,
+    "task1_qwk": 0.8833,
+    "task2a_jaccard": 0.8124,
+    "task2b_jaccard": 0.7413
+  }
+}

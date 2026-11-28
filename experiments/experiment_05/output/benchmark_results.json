@@ -1,0 +1,21 @@
+{
+  "oof_568": {
+    "proto_5fold_only_2a": 0.6969,
+    "local_specialist_fusion_2a": 0.8093
+  },
+  "blend_weights_2a": {
+    "local_specialist": 0.55,
+    "openai/gpt-oss-120b": 0.35,
+    "qwen/qwen3.8-27b": 0.1
+  },
+  "dev_ablation_2a": {
+    "exp05_proto_5fold_only": 0.7016,
+    "exp05_local_specialist_no_api": 0.81,
+    "exp05_full_hybrid": 0.8159
+  },
+  "dev_metrics": {
+    "task1_mae": 0.3287,
+    "task2a_jaccard": 0.8159,
+    "task2b_jaccard": 0.7413
+  }
+}

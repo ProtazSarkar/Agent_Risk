@@ -133,9 +133,12 @@ class ExpectedJaccardDecoder:
             total += len(st & sp) / len(st | sp)
         return total / max(1, len(y_true_sets))
 
-    def fit(self, oof_probs: np.ndarray, y_true_sets: List[List[str]], min_support_for_bias: int = 8) -> "ExpectedJaccardDecoder":
+    def fit(self, oof_probs: np.ndarray, y_true_sets: List[List[str]], min_support_for_bias: int = 8, prior_reg: float = 0.08) -> "ExpectedJaccardDecoder":
         """Fits decoder hyperparameters on OOF probabilities directly maximizing Mean Jaccard."""
         self.cooc_pmi = self._compute_pmi(y_true_sets)
+
+        true_safe_rate = sum(1 for r in y_true_sets if self.safe_label in r) / max(1, len(y_true_sets))
+        true_pair_rate = sum(1 for r in y_true_sets if len(r) == 2) / max(1, len(y_true_sets))
 
         # Count label supports so we never overfit ultra-rare labels (e.g., support=1..3)
         support = np.zeros(len(self.labels), dtype=int)
@@ -145,20 +148,40 @@ class ExpectedJaccardDecoder:
                 if lbl in lbl2idx:
                     support[lbl2idx[lbl]] += 1
 
-        # 1. Grid search global parameters
+        def _objective() -> Tuple[float, float]:
+            preds = self._decode_with_current(oof_probs)
+            total = 0.0
+            n_safe, n_pair = 0, 0
+            for t, p in zip(y_true_sets, preds):
+                st, sp = set(t), set(p)
+                total += len(st & sp) / len(st | sp)
+                if self.safe_label in sp:
+                    n_safe += 1
+                if len(sp) == 2:
+                    n_pair += 1
+            jacc = total / max(1, len(y_true_sets))
+            reg = prior_reg * (
+                abs(n_safe / max(1, len(y_true_sets)) - true_safe_rate)
+                + abs(n_pair / max(1, len(y_true_sets)) - true_pair_rate)
+            )
+            return jacc - reg, jacc
+
+        # 1. Grid search global parameters (bounded away from degenerate corners)
+        best_obj = -1e9
         best_score = -1.0
-        best_global = (0.50, -0.35, 1.0, 0.0)
-        for ts in [0.42, 0.46, 0.50, 0.54, 0.58, 0.62]:
-            for pb in [-1.0, -0.6, -0.3, 0.0, 0.3, 0.6]:
-                for temp in [0.75, 1.0, 1.35]:
+        best_global = (0.52, 0.0, 1.0, 0.0)
+        for ts in [0.48, 0.50, 0.52, 0.54, 0.56, 0.58]:
+            for pb in [-0.4, -0.2, 0.0, 0.2, 0.4, 0.6]:
+                for temp in [0.75, 1.0, 1.25]:
                     for cw in [0.0, 0.25]:
                         self.safe_threshold = ts
                         self.pair_bonus = pb
                         self.temperature = temp
                         self.cooc_weight = cw
-                        score = self._score_mean_jaccard(y_true_sets, oof_probs)
-                        if score > best_score:
-                            best_score = score
+                        obj, jacc = _objective()
+                        if obj > best_obj:
+                            best_obj = obj
+                            best_score = jacc
                             best_global = (ts, pb, temp, cw)
 
         self.safe_threshold, self.pair_bonus, self.temperature, self.cooc_weight = best_global
@@ -170,12 +193,13 @@ class ExpectedJaccardDecoder:
                     continue
                 cur_b = self.class_bias[k]
                 best_b = cur_b
-                for cand in [-0.8, -0.5, -0.3, -0.15, 0.0, 0.15, 0.3, 0.5, 0.8]:
+                for cand in [-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6]:
                     self.class_bias[k] = cand
-                    # Tiny penalty prevents drifting when score ties
-                    sc = self._score_mean_jaccard(y_true_sets, oof_probs) - 1e-4 * abs(cand)
-                    if sc > best_score + 1e-6:
-                        best_score = sc
+                    obj, jacc = _objective()
+                    sc = obj - 1e-4 * abs(cand)
+                    if sc > best_obj + 1e-6:
+                        best_obj = sc
+                        best_score = jacc
                         best_b = cand
                 self.class_bias[k] = best_b
         return self

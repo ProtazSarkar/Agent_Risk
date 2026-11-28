@@ -1,0 +1,37 @@
+{
+  "task2a": {
+    "local_winner": "stack_4src",
+    "groq_weights": [
+      0.55,
+      0.4,
+      0.05
+    ],
+    "nested_local": 0.793427
+  },
+  "task1": {
+    "winner": [
+      "exp04_plus_exp09",
+      0.0
+    ],
+    "calib_mae": 0.2
+  },
+  "task2b": {
+    "local_weights_w7_w9": [
+      0.1,
+      0.1
+    ],
+    "w_groq": 0.3,
+    "nested_local": 0.732394
+  },
+  "dev_stats": {
+    "mae": 0.32867132867132864,
+    "j2a": 0.8298368298368299,
+    "j2b": 0.7237762237762237,
+    "nmh_f1": 0.9154929577464789,
+    "exact": 109,
+    "fs": 12,
+    "fr": 0,
+    "miss2": 8,
+    "over2": 10
+  }
+}

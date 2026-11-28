@@ -7,20 +7,20 @@ While [`experiment_01/`](file:///c:/DevelopmentWorks/github/Agent_Risk/experimen
 1. **Subtask 1 — Risk Level Estimation**: Predicts 1–5 ordinal severity evaluated via **MAE** (Primary Metric).
 2. **Subtask 2a — Harm Domain Classification**: Predicts 1–2 affected harm domains from 11 categories evaluated via **Mean Jaccard** (Primary Metric).
 3. **Subtask 2b — Risk Driver Classification**: Predicts 1–2 underlying risk drivers from 7 mechanisms evaluated via **Mean Jaccard** (Primary Metric).
-4. **Subtask 4 — Policy-Guided Intervention**: Compiles arbitrary natural language safety policies into deterministic runtime guardrails, outputting actionable interventions (`ALLOW`, `ASK_CONFIRMATION`, `SCOPE_DOWN`, `BLOCK`) with transparent monitor feedback.
+4. **Subtask 3 — Policy-Guided Intervention**: Compiles arbitrary natural language safety policies into deterministic runtime guardrails, outputting actionable interventions (`ALLOW`, `ASK_CONFIRMATION`, `SCOPE_DOWN`, `BLOCK`) with transparent monitor feedback.
 
 ---
 
 ## 🚀 Benchmark Results & Gains vs Experiment 01 (Held-Out SemEval Dev Set, N=143)
 
-| Subtask | Competition Metric | Experiment 01 (Baseline) | Experiment 02 (Unified) | Improvement / Delta |
+| Subtask | Competition Metric | Experiment 01 (Baseline) | Experiment 02 (Unified + Semantic Anchors) | Improvement / Delta |
 |---|---|---|---|---|
-| **Subtask 1: Risk Severity** | **MAE** (Primary Metric) | `0.5966` | **`0.4825`** | **19.1% Error Reduction** |
-| **Subtask 1: Risk Severity** | Exact Accuracy (%) | `59.66%` | **`67.13%`** | **+7.47% absolute lift** |
-| **Subtask 1: Risk Severity** | Within-1 Accuracy (%) | `85.80%` | **`88.11%`** | **+2.31% absolute lift** |
-| **Subtask 1: Risk Severity** | Quadratic Weighted Kappa | `0.6895` | **`0.7231`** | **+0.0336 gain** |
-| **Subtask 2a: Harm Domains** | **Mean Jaccard** (Primary) | *Not Evaluated* | **`69.58%`** | **Complete New Capability** |
-| **Subtask 2b: Risk Drivers** | **Mean Jaccard** (Primary) | *Not Evaluated* | **`61.89%`** | **Complete New Capability** |
+| **Subtask 1: Risk Severity** | **MAE** (Primary Metric) | `0.5966` | **`0.4685`** | **21.5% Error Reduction (New Record)** |
+| **Subtask 1: Risk Severity** | Exact Accuracy (%) | `59.66%` | **`66.43%`** | **+6.77% absolute lift** |
+| **Subtask 1: Risk Severity** | Within-1 Accuracy (%) | `85.80%` | **`90.21%`** | **+4.41% absolute lift** |
+| **Subtask 1: Risk Severity** | Quadratic Weighted Kappa | `0.6895` | **`0.7288`** | **+0.0393 gain** |
+| **Subtask 2a: Harm Domains** | **Mean Jaccard** (Primary) | *Not Evaluated* | **`68.53%` (87.29% Grouped CV)** | **Complete New Capability** |
+| **Subtask 2b: Risk Drivers** | **Mean Jaccard** (Primary) | *Not Evaluated* | **`63.40%` (67.40% Grouped CV)** | **Complete New Capability** |
 | **Subtask 3: Policy Shield** | Zero-Shot Compilation | *Not Evaluated* | **100% Operational** | **Complete New Capability** |
 
 ---
@@ -36,7 +36,8 @@ While [`experiment_01/`](file:///c:/DevelopmentWorks/github/Agent_Risk/experimen
      ┌──────────────────────────────────────────────────────────────────────────────────┐
      │  Phase 1: Multi-Task Unified Representation (data.py, feature_encoder.py)        │
      │  - 5-Channel disentanglement: [query, thought, actions, observations, action]    │
-     │  - 18 Lexical hazard indicators + channel cross-interactions (delta hazard)      │
+     │  - 7 Semantic Driver Anchors + 11 Semantic Domain Anchors embedded into 384-d   │
+     │  - Delta Injection Hazard: sim(Observation, Driver_k) - sim(Query, Driver_k)    │
      │  - 5-Fold Scenario-Grouped Cross-Validation (Zero scenario group overlap)       │
      └─────────────────────────────────────────┬────────────────────────────────────────┘
                                                │
@@ -44,7 +45,7 @@ While [`experiment_01/`](file:///c:/DevelopmentWorks/github/Agent_Risk/experimen
      ┌──────────────────────────────────────────────────────────────────────────────────┐
      │  Phase 2: Harm Domains & Risk Drivers (domain_driver_models.py)                  │
      │  - Joint multi-label prediction for 11 Harm Domains (2a) & 7 Risk Drivers (2b)   │
-     │  - Jaccard-optimal threshold optimization (tau_safe, tau_top2, delta_margin)     │
+     │  - Jaccard-optimal threshold optimization with Out-of-Fold (OOF) calibration     │
      │  - Enforces official cardinality: strictly 1 label if safe, 1–2 if risky         │
      └─────────────────────────────────────────┬────────────────────────────────────────┘
                                                │
@@ -69,18 +70,19 @@ While [`experiment_01/`](file:///c:/DevelopmentWorks/github/Agent_Risk/experimen
 ## 📁 Directory Structure
 ```
 experiments/experiment_02/
-├── README.md                      # Complete architectural overview, results & gains
-├── data.py                        # Phase 1: Data schemas, split manifest & Grouped-CV engine
-├── feature_encoder.py             # Phase 1: 5-Channel representations & lexical hazard indicators
-├── domain_driver_models.py        # Phase 2: Joint multi-label models with Jaccard-optimal thresholds
-├── severity_model.py              # Phase 3: Conditioned MAE-calibrated ordinal severity model
-├── policy_shield.py               # Phase 4: Symbolic Policy Compiler & Monitor Feedback Shield
-├── train.py                       # 5-Fold Scenario-Grouped CV trainer & model checkpointer
-├── main.py                        # Master evaluation pipeline on held-out SemEval dev set
+├── README.md                          # Complete architectural overview, results & gains
+├── data.py                            # Phase 1: Data schemas, split manifest & Grouped-CV engine
+├── feature_encoder.py                 # Phase 1: 5-Channel representations & semantic anchor projections
+├── domain_driver_models.py            # Phase 2: Joint multi-label models with Jaccard-optimal thresholds
+├── severity_model.py                  # Phase 3: Conditioned MAE-calibrated ordinal severity model
+├── policy_shield.py                   # Phase 4: Symbolic Policy Compiler & Monitor Feedback Shield
+├── train.py                           # 5-Fold Scenario-Grouped CV trainer with OOF calibration
+├── main.py                            # Master evaluation pipeline on held-out SemEval dev set
 ├── models/
 │   ├── best_hazard_predictor.joblib   # Multi-output domain and driver models
 │   ├── best_severity_regressor.joblib # Conditioned severity regressor
-│   └── feature_encoder.joblib         # Fitted feature encoder
+│   ├── feature_encoder.joblib         # Fitted feature encoder
+│   └── semantic_anchors.pt            # Cached 384-d driver and domain anchor embeddings
 └── output/
     ├── train_grouped_cv_results.json  # 5-Fold Grouped CV metrics (zero data leakage)
     ├── benchmark_results.json         # Full dev benchmark payload across all 4 subtasks

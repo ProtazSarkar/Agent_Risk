@@ -6,11 +6,8 @@ Executes end-to-end training and leak-free scenario-grouped cross-validation acr
   - Subtask 2b: Risk Driver Classification (7 drivers) -> Target: Mean Jaccard
   - Subtask 1: Risk Level Estimation (1..5 ordinal scale) -> Target: MAE
 
-Exports:
-  - experiments/experiment_02/models/best_hazard_predictor.joblib
-  - experiments/experiment_02/models/best_severity_regressor.joblib
-  - experiments/experiment_02/models/feature_encoder.joblib
-  - experiments/experiment_02/output/train_grouped_cv_results.json
+Uses Out-of-Fold (OOF) calibration for Jaccard threshold optimization to eliminate
+in-sample overfitting and ensure robust generalization on unseen scenarios.
 """
 
 import os
@@ -70,6 +67,8 @@ def main():
     splits = get_grouped_cv_splits(train_examples, n_splits=5)
     print(f"\nRunning 5-Fold Scenario-Grouped Cross-Validation (Zero Scenario Overlap)...")
 
+    oof_dom_probs = np.zeros((len(train_examples), len(HARM_DOMAINS)), dtype=np.float32)
+    oof_drv_probs = np.zeros((len(train_examples), len(RISK_DRIVERS)), dtype=np.float32)
     oof_pred_domains = [None] * len(train_examples)
     oof_pred_drivers = [None] * len(train_examples)
     oof_pred_severity = np.zeros(len(train_examples), dtype=int)
@@ -98,6 +97,11 @@ def main():
             y_true_drv_sets=true_drv_tr
         )
 
+        p_dom_val = hazard_model.predict_domain_proba(X_val)
+        p_drv_val = hazard_model.predict_driver_proba(X_val)
+        oof_dom_probs[val_idx] = p_dom_val
+        oof_drv_probs[val_idx] = p_drv_val
+
         pred_dom_val = hazard_model.predict_domains(X_val)
         pred_drv_val = hazard_model.predict_drivers(X_val)
 
@@ -111,8 +115,6 @@ def main():
         # Phase 3: Train Conditioned Severity Regressor
         p_dom_tr = hazard_model.predict_domain_proba(X_tr)
         p_drv_tr = hazard_model.predict_driver_proba(X_tr)
-        p_dom_val = hazard_model.predict_domain_proba(X_val)
-        p_drv_val = hazard_model.predict_driver_proba(X_val)
 
         sev_model = ConditionedSeverityRegressor()
         sev_model.fit(X_tr, p_dom_tr, p_drv_tr, y_sev_tr)
@@ -156,22 +158,21 @@ def main():
     print(f"Subtask 1  (Risk Severity) Exact Acc:    {global_acc_sev * 100:.2f}%")
     print(f"Subtask 1  (Risk Severity) Within-1 Acc: {global_w1_sev * 100:.2f}%")
 
-    # 4. Fit Final Models on 100% of Train Data
+    # 4. Fit Final Models on 100% of Train Data with Out-of-Fold Threshold Calibration!
     print("\nFitting final models on 100% of training data...")
     final_hazard_model = MultiLabelHazardPredictor(model_family="hist_gbdt")
-    final_hazard_model.fit(
-        X_train,
-        Y_dom,
-        Y_drv,
-        y_true_dom_sets=all_true_domains,
-        y_true_drv_sets=all_true_drivers
-    )
+    final_hazard_model.clf_domains.fit(X_train, Y_dom)
+    final_hazard_model.clf_drivers.fit(X_train, Y_drv)
 
-    p_dom_full = final_hazard_model.predict_domain_proba(X_train)
-    p_drv_full = final_hazard_model.predict_driver_proba(X_train)
+    # Crucial: Fit thresholds on OOF probabilities to prevent in-sample overfitting!
+    final_hazard_model.opt_domains.fit(oof_dom_probs, all_true_domains)
+    final_hazard_model.opt_drivers.fit(oof_drv_probs, all_true_drivers)
+
+    print(f"Calibrated Domain Thresholds (OOF): tau_safe={final_hazard_model.opt_domains.tau_safe}, tau_top2={final_hazard_model.opt_domains.tau_top2}, delta={final_hazard_model.opt_domains.delta_margin}")
+    print(f"Calibrated Driver Thresholds (OOF): tau_safe={final_hazard_model.opt_drivers.tau_safe}, tau_top2={final_hazard_model.opt_drivers.tau_top2}, delta={final_hazard_model.opt_drivers.delta_margin}")
 
     final_sev_model = ConditionedSeverityRegressor()
-    final_sev_model.fit(X_train, p_dom_full, p_drv_full, y_sev)
+    final_sev_model.fit(X_train, oof_dom_probs, oof_drv_probs, y_sev)
 
     # 5. Checkpoint Models
     joblib.dump(final_hazard_model, MODELS_DIR / "best_hazard_predictor.joblib")
