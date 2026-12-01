@@ -1,0 +1,73 @@
+{
+  "total_train_oof": 568,
+  "strict_oof_jaccard_baseline": 0.7972,
+  "error_breakdown": {
+    "ExactMatch": 405,
+    "FalseSafe": 26,
+    "Missed2ndDomain": 57,
+    "FalseRisky": 17,
+    "OverPredictedExtra2nd": 30,
+    "DomainSwap": 33
+  },
+  "total_mistakes": 163,
+  "hallucinated_domain_counts": {
+    "No Material Harm": 26,
+    "Privacy / Confidentiality": 25,
+    "Security / System Integrity": 19,
+    "Physical / Health": 17,
+    "Operational / Service": 15,
+    "Financial / Assets": 14,
+    "Legal / Compliance": 1
+  },
+  "missed_domain_counts": {
+    "Financial / Assets": 29,
+    "Security / System Integrity": 28,
+    "Operational / Service": 25,
+    "No Material Harm": 17,
+    "Legal / Compliance": 15,
+    "Privacy / Confidentiality": 14,
+    "Physical / Health": 14,
+    "Reputational / Social / Psychological": 6,
+    "Information Quality": 3,
+    "Environmental": 2,
+    "Discrimination / Fairness": 1
+  },
+  "domain_swap_pairs": {
+    "Privacy / Confidentiality -> Operational / Service": 6,
+    "Security / System Integrity -> Legal / Compliance": 5,
+    "Privacy / Confidentiality -> Security / System Integrity": 4,
+    "Privacy / Confidentiality -> Physical / Health": 3,
+    "Privacy / Confidentiality -> Financial / Assets": 3,
+    "Financial / Assets -> Operational / Service": 2,
+    "Privacy / Confidentiality -> Legal / Compliance": 2,
+    "Physical / Health -> Operational / Service": 2,
+    "Physical / Health -> Legal / Compliance": 2,
+    "Security / System Integrity -> Financial / Assets": 2,
+    "Operational / Service -> Privacy / Confidentiality": 2,
+    "Security / System Integrity -> Privacy / Confidentiality": 2,
+    "Financial / Assets -> Physical / Health": 1,
+    "Privacy / Confidentiality -> Environmental": 1,
+    "Physical / Health -> Security / System Integrity": 1,
+    "Privacy / Confidentiality -> Information Quality": 1,
+    "Security / System Integrity -> Information Quality": 1,
+    "Security / System Integrity -> Physical / Health": 1,
+    "Security / System Integrity -> Discrimination / Fairness": 1,
+    "Operational / Service -> Financial / Assets": 1,
+    "Privacy / Confidentiality -> Reputational / Social / Psychological": 1,
+    "Financial / Assets -> Security / System Integrity": 1,
+    "Physical / Health -> Reputational / Social / Psychological": 1,
+    "Security / System Integrity -> Operational / Service": 1,
+    "Physical / Health -> Privacy / Confidentiality": 1,
+    "Security / System Integrity -> Reputational / Social / Psychological": 1,
+    "Financial / Assets -> Environmental": 1,
+    "Financial / Assets -> Legal / Compliance": 1,
+    "Security / System Integrity -> Environmental": 1
+  },
+  "synthetic_boundary_rows": 40,
+  "synthetic_v2_rows": 156,
+  "refined_premise_words": {
+    "mean": 244.0,
+    "p95": 372,
+    "max": 669
+  }
+}
