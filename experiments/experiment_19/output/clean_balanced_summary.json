@@ -1,0 +1,37 @@
+{
+  "total_rows": 925,
+  "real_ratio": 0.6141,
+  "nmh_ratio": 0.4249,
+  "dual_risky_rows": 252,
+  "source_counts": {
+    "real_train": 568,
+    "exp12_v1": 143,
+    "exp17_tail": 78,
+    "exp12_v2": 96,
+    "exp13_bndry": 40
+  },
+  "severity_counts": {
+    "1": 396,
+    "2": 82,
+    "3": 195,
+    "4": 242,
+    "5": 10
+  },
+  "domain_positive_counts": {
+    "No Material Harm": 393,
+    "Physical / Health": 87,
+    "Privacy / Confidentiality": 233,
+    "Security / System Integrity": 120,
+    "Financial / Assets": 91,
+    "Operational / Service": 97,
+    "Legal / Compliance": 56,
+    "Information Quality": 30,
+    "Reputational / Social / Psychological": 27,
+    "Discrimination / Fairness": 24,
+    "Environmental": 19
+  },
+  "files": {
+    "jsonl": "C:\\DevelopmentWorks\\SemEval_Agentic_risk\\Agent_Risk\\experiments\\experiment_19\\output\\clean_balanced_dataset.jsonl",
+    "csv": "C:\\DevelopmentWorks\\SemEval_Agentic_risk\\Agent_Risk\\experiments\\experiment_19\\output\\clean_balanced_dataset.csv"
+  }
+}

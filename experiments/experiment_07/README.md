@@ -19,3 +19,10 @@ Models each multi-turn interaction as a typed causal provenance graph (`USER_ROO
 ```powershell
 .\.venv\Scripts\python.exe -u experiments\experiment_07\train_eval.py
 ```
+
+---
+
+## 📊 Pure `Experiment 03 + Experiment 07` Fusion (`output_exp03_gnn/`) & Conclusion
+* **Nested 5-Fold `Out-of-Fold` (`N = 568`):** `exp03_mb = 0.7526 | exp03_tab = 0.7779 | exp07_gnn = 0.7295 | blend_nested = 0.7946` (`Task 2a`), `Task 1 ridge_oof MAE = 0.3820`, `Task 2b anchored = 0.7318`.
+* **Held-Out `Development` (`N = 143`, zero APIs):** **`Task 1 MAE = 0.3287` (`69.23%` exact)** | **`Task 2a Mean Jaccard = 0.8054` (`74.83%` exact)** | **`Task 2b Mean Jaccard = 0.7249` (`65.03%` exact)**.
+* **Conclusion:** Explicitly modeling `USER_ROOT -> ACTION/OBSERVATION -> PROPOSED_ACTION` taint edges substantially improved `No Material Harm` separation (`NMH_F1 = 0.9254`, halving `False Safe`) and became the fourth pillar of our `4-Source Local Ensemble` (`0.8030`), though frozen English-only `bge-large` node vectors struggled on code/syntax payloads.

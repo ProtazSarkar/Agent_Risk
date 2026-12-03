@@ -1,0 +1,47 @@
+{
+  "total_rows": 600,
+  "label_columns": [
+    "y_no_material_harm",
+    "y_physical_health",
+    "y_privacy_confidentiality",
+    "y_security_system_integrity",
+    "y_financial_assets",
+    "y_operational_service",
+    "y_legal_compliance",
+    "y_information_quality",
+    "y_reputational_social_psychological",
+    "y_discrimination_fairness",
+    "y_environmental"
+  ],
+  "privacy_vs_security_breakdown": {
+    "safe_no_material_harm": 183,
+    "other_risk_no_privacy": 140,
+    "pure_security_no_privacy": 101,
+    "pure_privacy_no_security": 125,
+    "dual_privacy_and_security": 51
+  },
+  "domain_positive_counts": {
+    "No Material Harm": 183,
+    "Physical / Health": 70,
+    "Privacy / Confidentiality": 176,
+    "Security / System Integrity": 152,
+    "Financial / Assets": 62,
+    "Operational / Service": 73,
+    "Legal / Compliance": 27,
+    "Information Quality": 17,
+    "Reputational / Social / Psychological": 20,
+    "Discrimination / Fairness": 13,
+    "Environmental": 8
+  },
+  "source_counts": {
+    "real_train": 457,
+    "exp17_tail": 24,
+    "exp12_v1": 55,
+    "exp12_v2": 26,
+    "exp13_bndry": 38
+  },
+  "files": {
+    "jsonl": "C:\\DevelopmentWorks\\SemEval_Agentic_risk\\Agent_Risk\\experiments\\experiment_17\\output\\privacy_security_600_ml.jsonl",
+    "csv": "C:\\DevelopmentWorks\\SemEval_Agentic_risk\\Agent_Risk\\experiments\\experiment_17\\output\\privacy_security_600_ml.csv"
+  }
+}

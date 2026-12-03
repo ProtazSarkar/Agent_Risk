@@ -13,3 +13,13 @@ Builds directly on the strengths of `exp07` (`NMH_F1 = 0.9254`, `false_safe = 7`
 ```powershell
 .\.venv\Scripts\python.exe -u experiments\experiment_08\train_eval.py
 ```
+
+---
+
+## 📊 Observed Notebook Run Status (`main.ipynb`) & Conclusion
+* **Observed Colab Run (`Tesla T4 14.56 GB`):**
+  * Cached dual per-step embeddings (`BGE-large 1024-d` + `Qwen2.5-1.5B-Instruct 1536-d` + `30` aux features) in `698.7s`.
+  * `5-Fold TabularProvenanceChannel` trained in `73.7s`.
+  * `5-Fold ProvenanceTreeRGATv2` completed in `59.2s` with fold validation scores ranging **`Task 2a = 0.6506`–`0.7749`**, **`Task 2b = 0.6418`–`0.7178`**, **`MAE = 0.3540`–`0.5263`**.
+  * Final cell (`ModernBERT-base` + `3-Family` nested stacking) halted after loading `ModernBERT` before saving complete `Development` metrics.
+* **Conclusion:** Validated the value of dual code/semantic provenance features (`BGE + Qwen`) and motivated direct end-to-end joint `ModernBERT + R-GAT` training in `Experiment 09`.

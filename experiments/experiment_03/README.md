@@ -23,3 +23,14 @@ Designed specifically for **NVIDIA RTX 3050 (6 GB VRAM)** and CPU fallback using
 # 4. Generate validated Codabench predictions.jsonl + submission.zip in submission/
 .\.venv\Scripts\python.exe experiments\experiment_03\predict_submit.py --evaluate
 ```
+
+---
+
+## 📊 Observed Results (`ModernBERT-base`, 5-Fold Full Mode)
+* **Out-of-Fold (`N = 568`):** `Task 1 MAE = 0.3451 (69.37% exact, QWK = 0.8699)` | `Task 2a Mean Jaccard = 0.8060` | `Task 2b Mean Jaccard = 0.7368`
+* **Development (`N = 143`):** `Task 1 MAE = 0.3497 (67.83% exact, 97.20% within-1, QWK = 0.8793)` | **`Task 2a Mean Jaccard = 0.7914`** | **`Task 2b Mean Jaccard = 0.7378`**
+  * *(Evaluated individually inside the `best_08403` decoder: `exp03_mb_5fold = 0.7902`, `exp03_tab_5fold = 0.7855`.)*
+
+## 📝 Conclusion
+* Role-aware trajectory packing + native long-context `ModernBERT-base` (`1536` tokens) + exact `ExpectedJaccardDecoder` produced a **`+0.1061` jump** over Experiment 02 (`0.6853 → 0.7914`) and still forms a core backbone of the final `4-Source Local Ensemble`.
+* **Remaining Gap:** Condensing long observations (`condense_observation_text`, >18 lines) + `149M` parameter capacity capped pure local neural+tabular performance near `~0.79–0.80` on subtle refusals and dual-domain causal reasoning.

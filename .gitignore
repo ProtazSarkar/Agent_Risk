@@ -104,6 +104,14 @@ experiments/**/data/*
 !experiments/**/data/*.py
 *.parquet
 
+# Large generated training datasets containing competition training text (regenerable via build_*.py)
+experiments/experiment_17/output/datasets/
+experiments/experiment_17/output/merged_pool_1134.jsonl
+experiments/experiment_17/output/privacy_security_600_ml.csv
+experiments/experiment_17/output/privacy_security_600_ml.jsonl
+experiments/experiment_19/output/clean_balanced_dataset.csv
+experiments/experiment_19/output/clean_balanced_dataset.jsonl
+
 # Output logs and reports
 docs/reports/*
 !docs/reports/.gitkeep

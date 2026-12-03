@@ -100,3 +100,9 @@ python experiments/experiment_02/train.py
 # 2. Run Master Evaluation on held-out SemEval dev set across all 4 subtasks
 python experiments/experiment_02/main.py
 ```
+
+---
+
+## 📝 Conclusion
+* **What Worked:** Introduced unified multi-task modeling across all competition subtasks (`MAE = 0.4685`, `Task 2a Mean Jaccard = 0.6853`, `Task 2b Mean Jaccard = 0.6340`, `QWK = 0.7288`), grouped 5-fold cross-validation (`zero scenario_group leakage`), and the Jaccard threshold calibration idea.
+* **Why Replaced:** Relying on fixed `384`-d `all-MiniLM-L6-v2` embeddings and `min_samples_leaf=10` tree splits compressed sensitivity on rare Harm Domains and missed subtle token-level exfiltration/refusal nuances—leading directly to `ModernBERT-base` end-to-end sequence modeling in `Experiment 03`.

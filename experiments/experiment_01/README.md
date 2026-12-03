@@ -90,3 +90,14 @@ python experiments/stage_09/prepare_dataset.py
 python experiments/stage_09/train.py
 python experiments/stage_09/main.py
 ```
+
+---
+
+## 📊 Observed Results & Conclusion
+* **Progression Across Stages (`Development`, `N = 143`):**
+  * **Stage 01 (`384`-d embeddings, Support Vector Regression):** `QWK = 0.2391`, `Exact Accuracy = 43.36%`.
+  * **Stage 03 (`394`-d hybrid embeddings + domain projections):** lifted `Exact Accuracy` from `6.29%` → `40.56%`, `QWK = 0.2239`.
+  * **Stage 06 (`37` engineered tabular + domain features):** `MAE = 0.5966`, `Within-1 = 85.80%`, `QWK = 0.6895`.
+  * **Stage 08 (`5`-Channel Cross-Attentive Prototype Network):** `91.48% Macro Accuracy`, `0.8505 Macro ROC-AUC` across all `11` harm domains.
+  * **Stage 09 (`HistGradientBoosting` Ordinal Severity on `39` Stage-08 features):** `MAE = 0.4056`, **`Exact Accuracy = 73.43%`**, **`Within-1 = 91.61%`**, `QWK = 0.7523` (`81.82%` exact at `>= 0.90` confidence).
+* **Conclusion:** Stage 01 established three core lessons that shaped the entire rest of the project: (1) naive `256`-token truncation destroys `proposed_action` signals, (2) disentangling interactions into 5 semantic channels unlocks accurate domain prototypes, and (3) ordinal tabular modeling over calibrated domain probabilities sharply reduces severity error—while leaving full multi-label `Task 2a` / `Task 2b` Joint Jaccard optimization to `Experiment 02+`.

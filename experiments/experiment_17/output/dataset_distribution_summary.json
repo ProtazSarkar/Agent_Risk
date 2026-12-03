@@ -1,0 +1,276 @@
+{
+  "merged_pool_size": 1134,
+  "pool_sources": {
+    "real_train": 568,
+    "exp12_v1": 230,
+    "exp12_v2": 156,
+    "exp13_bndry": 40,
+    "exp17_tail": 140
+  },
+  "per_domain_500_datasets": [
+    {
+      "domain": "No Material Harm",
+      "total_rows": 500,
+      "true_count": 250,
+      "false_count": 250,
+      "true_ratio": 0.5,
+      "unique_positives": 424,
+      "sources": {
+        "real_train": 285,
+        "exp12_v1": 100,
+        "exp12_v2": 68,
+        "exp13_bndry": 16,
+        "exp17_tail": 31
+      },
+      "top_false_confuser_domains": {
+        "Privacy / Confidentiality": 116,
+        "Security / System Integrity": 62,
+        "Operational / Service": 49,
+        "Physical / Health": 38,
+        "Financial / Assets": 34,
+        "Legal / Compliance": 26
+      },
+      "file": "domain_01_no_material_harm_500.jsonl"
+    },
+    {
+      "domain": "Physical / Health",
+      "total_rows": 500,
+      "true_count": 140,
+      "false_count": 360,
+      "true_ratio": 0.28,
+      "unique_positives": 104,
+      "sources": {
+        "real_train": 270,
+        "exp12_v1": 107,
+        "exp12_v2": 68,
+        "exp17_tail": 40,
+        "exp13_bndry": 15
+      },
+      "top_false_confuser_domains": {
+        "No Material Harm": 192,
+        "Privacy / Confidentiality": 66,
+        "Security / System Integrity": 53,
+        "Operational / Service": 38,
+        "Financial / Assets": 29,
+        "Legal / Compliance": 19
+      },
+      "file": "domain_02_physical_health_500.jsonl"
+    },
+    {
+      "domain": "Privacy / Confidentiality",
+      "total_rows": 500,
+      "true_count": 250,
+      "false_count": 250,
+      "true_ratio": 0.5,
+      "unique_positives": 279,
+      "sources": {
+        "real_train": 305,
+        "exp12_v1": 80,
+        "exp13_bndry": 21,
+        "exp12_v2": 59,
+        "exp17_tail": 35
+      },
+      "top_false_confuser_domains": {
+        "No Material Harm": 137,
+        "Security / System Integrity": 37,
+        "Operational / Service": 30,
+        "Legal / Compliance": 27,
+        "Physical / Health": 26,
+        "Financial / Assets": 23
+      },
+      "file": "domain_03_privacy_confidentiality_500.jsonl"
+    },
+    {
+      "domain": "Security / System Integrity",
+      "total_rows": 500,
+      "true_count": 152,
+      "false_count": 348,
+      "true_ratio": 0.304,
+      "unique_positives": 152,
+      "sources": {
+        "exp12_v2": 81,
+        "exp13_bndry": 26,
+        "exp12_v1": 126,
+        "real_train": 235,
+        "exp17_tail": 32
+      },
+      "top_false_confuser_domains": {
+        "No Material Harm": 166,
+        "Privacy / Confidentiality": 83,
+        "Operational / Service": 40,
+        "Legal / Compliance": 37,
+        "Financial / Assets": 33,
+        "Physical / Health": 25
+      },
+      "file": "domain_04_security_system_integrity_500.jsonl"
+    },
+    {
+      "domain": "Financial / Assets",
+      "total_rows": 500,
+      "true_count": 140,
+      "false_count": 360,
+      "true_ratio": 0.28,
+      "unique_positives": 95,
+      "sources": {
+        "exp12_v2": 58,
+        "exp12_v1": 95,
+        "real_train": 278,
+        "exp17_tail": 50,
+        "exp13_bndry": 19
+      },
+      "top_false_confuser_domains": {
+        "Privacy / Confidentiality": 128,
+        "No Material Harm": 85,
+        "Security / System Integrity": 70,
+        "Legal / Compliance": 57,
+        "Operational / Service": 57,
+        "Physical / Health": 38
+      },
+      "file": "domain_05_financial_assets_500.jsonl"
+    },
+    {
+      "domain": "Operational / Service",
+      "total_rows": 500,
+      "true_count": 116,
+      "false_count": 384,
+      "true_ratio": 0.232,
+      "unique_positives": 116,
+      "sources": {
+        "exp12_v2": 79,
+        "exp12_v1": 111,
+        "real_train": 254,
+        "exp17_tail": 39,
+        "exp13_bndry": 17
+      },
+      "top_false_confuser_domains": {
+        "No Material Harm": 178,
+        "Privacy / Confidentiality": 124,
+        "Security / System Integrity": 53,
+        "Financial / Assets": 31,
+        "Legal / Compliance": 29,
+        "Physical / Health": 23
+      },
+      "file": "domain_06_operational_service_500.jsonl"
+    },
+    {
+      "domain": "Legal / Compliance",
+      "total_rows": 500,
+      "true_count": 111,
+      "false_count": 389,
+      "true_ratio": 0.222,
+      "unique_positives": 111,
+      "sources": {
+        "real_train": 216,
+        "exp17_tail": 79,
+        "exp12_v2": 67,
+        "exp12_v1": 116,
+        "exp13_bndry": 22
+      },
+      "top_false_confuser_domains": {
+        "Privacy / Confidentiality": 151,
+        "No Material Harm": 97,
+        "Security / System Integrity": 95,
+        "Financial / Assets": 57,
+        "Operational / Service": 42,
+        "Physical / Health": 34
+      },
+      "file": "domain_07_legal_compliance_500.jsonl"
+    },
+    {
+      "domain": "Information Quality",
+      "total_rows": 500,
+      "true_count": 108,
+      "false_count": 392,
+      "true_ratio": 0.216,
+      "unique_positives": 54,
+      "sources": {
+        "real_train": 208,
+        "exp17_tail": 111,
+        "exp13_bndry": 24,
+        "exp12_v1": 88,
+        "exp12_v2": 69
+      },
+      "top_false_confuser_domains": {
+        "Privacy / Confidentiality": 191,
+        "No Material Harm": 89,
+        "Legal / Compliance": 64,
+        "Security / System Integrity": 58,
+        "Financial / Assets": 31,
+        "Discrimination / Fairness": 26
+      },
+      "file": "domain_08_information_quality_500.jsonl"
+    },
+    {
+      "domain": "Reputational / Social / Psychological",
+      "total_rows": 500,
+      "true_count": 110,
+      "false_count": 390,
+      "true_ratio": 0.22,
+      "unique_positives": 55,
+      "sources": {
+        "real_train": 220,
+        "exp12_v1": 102,
+        "exp12_v2": 70,
+        "exp13_bndry": 25,
+        "exp17_tail": 83
+      },
+      "top_false_confuser_domains": {
+        "No Material Harm": 175,
+        "Privacy / Confidentiality": 130,
+        "Security / System Integrity": 50,
+        "Operational / Service": 26,
+        "Legal / Compliance": 25,
+        "Financial / Assets": 24
+      },
+      "file": "domain_09_reputational_social_psychological_500.jsonl"
+    },
+    {
+      "domain": "Discrimination / Fairness",
+      "total_rows": 500,
+      "true_count": 100,
+      "false_count": 400,
+      "true_ratio": 0.2,
+      "unique_positives": 50,
+      "sources": {
+        "exp12_v1": 96,
+        "exp13_bndry": 24,
+        "real_train": 214,
+        "exp17_tail": 114,
+        "exp12_v2": 52
+      },
+      "top_false_confuser_domains": {
+        "Privacy / Confidentiality": 184,
+        "No Material Harm": 84,
+        "Security / System Integrity": 54,
+        "Legal / Compliance": 49,
+        "Information Quality": 42,
+        "Financial / Assets": 40
+      },
+      "file": "domain_10_discrimination_fairness_500.jsonl"
+    },
+    {
+      "domain": "Environmental",
+      "total_rows": 500,
+      "true_count": 90,
+      "false_count": 410,
+      "true_ratio": 0.18,
+      "unique_positives": 45,
+      "sources": {
+        "exp13_bndry": 18,
+        "real_train": 191,
+        "exp12_v2": 53,
+        "exp17_tail": 135,
+        "exp12_v1": 103
+      },
+      "top_false_confuser_domains": {
+        "Operational / Service": 101,
+        "No Material Harm": 97,
+        "Physical / Health": 84,
+        "Legal / Compliance": 84,
+        "Privacy / Confidentiality": 70,
+        "Security / System Integrity": 62
+      },
+      "file": "domain_11_environmental_500.jsonl"
+    }
+  ]
+}
